@@ -13,11 +13,11 @@ class GildedRoseTest(unittest.TestCase):
         self.assertEqual(29, items[0].sell_in)
     
     def test_sell_by_passed(self):
-        items = [Item("random stuff", 20, 60)]
+        items = [Item("random stuff", 20, 40)]
         gilded_rose = GildedRose(items)
         for i in range(30):
             gilded_rose.update_quality()
-        self.assertEqual(20, items[0].quality)
+        self.assertEqual(0, items[0].quality)
 
     def test_non_zero(self):
         items = [Item("random stuff", 10, 60)]
@@ -81,6 +81,13 @@ class GildedRoseTest(unittest.TestCase):
         for i in range(100):
             gilded_rose.update_quality()
         self.assertEqual(0, items[0].quality)
+
+    def test_conjured(self):
+        items = [Item("Conjured stuff", 5, 40)]
+        gilded_rose = GildedRose(items)
+        for i in range(6):
+            gilded_rose.update_quality()
+        self.assertEqual(26, items[0].quality)
 
     def test_representation(self):
         self.assertEqual("Backstage passes to a TAFKAL80ETC concert, 5, 30", repr(Item("Backstage passes to a TAFKAL80ETC concert", 5, 30)))
